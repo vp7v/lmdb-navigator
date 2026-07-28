@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LMDB Navigator</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <h1>LMDB Navigator</h1>
+      <span id="status-badge" class="badge badge--offline">offline</span>
+    </div>
+    <div id="db-path" class="db-path"></div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <label for="db-select">Database</label>
+        <select id="db-select"></select>
+      </section>
+
+      <section class="panel">
+        <label for="search-input">Search keys</label>
+        <div class="search-row">
+          <input id="search-input" type="search" placeholder="prefix or substring…" autocomplete="off">
+          <button id="search-btn" type="button">Search</button>
+        </div>
+      </section>
+
+      <section class="panel keys-panel">
+        <div class="panel-header">
+          <span>Keys</span>
+          <span id="keys-count" class="muted"></span>
+        </div>
+        <ul id="keys-list" class="keys-list"></ul>
+        <button id="load-more" class="load-more hidden" type="button">Load more</button>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div id="empty-state" class="empty-state">
+        <p>Select a key on the left to view its value</p>
+      </div>
+
+      <div id="value-panel" class="value-panel hidden">
+        <div class="value-header">
+          <div>
+            <div class="value-label">Key</div>
+            <code id="value-key" class="value-key"></code>
+          </div>
+          <div class="value-meta">
+            <span id="value-size"></span>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="text">Text</button>
+          <button class="tab" data-tab="json">JSON</button>
+          <button class="tab" data-tab="hex">Hex</button>
+        </div>
+
+        <pre id="value-text" class="value-body tab-pane active"></pre>
+        <pre id="value-json" class="value-body tab-pane"></pre>
+        <pre id="value-hex" class="value-body tab-pane"></pre>
+      </div>
+    </section>
+  </main>
+
+  <div id="stats-bar" class="stats-bar"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

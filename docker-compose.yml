@@ -1,0 +1,14 @@
+services:
+  lmdb-navigator:
+    build: .
+    ports:
+      - "${PORT:-8080}:8080"
+    environment:
+      LMDB_PATH: /data/lmdb
+      LMDB_MAX_DBS: ${LMDB_MAX_DBS:-128}
+      LMDB_MAP_SIZE_FACTOR: ${LMDB_MAP_SIZE_FACTOR:-2.0}
+      HOST: 0.0.0.0
+      PORT: 8080
+    volumes:
+      - ${LMDB_HOST_PATH:?Set LMDB_HOST_PATH to the host LMDB directory}:/data/lmdb:ro
+    restart: unless-stopped
