@@ -1,27 +1,16 @@
-FROM python:3.13-slim AS builder
-
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends liblmdb-dev gcc \
-    && rm -rf /var/lib/apt/lists/*
-
-WORKDIR /app
-COPY requirements.txt .
-RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
-
-
 FROM python:3.13-slim
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends liblmdb0 \
-    && rm -rf /var/lib/apt/lists/* \
-    && groupadd --system app \
-    && useradd --system --gid app --home /app --shell /usr/sbin/nologin app
-
 WORKDIR /app
 
-COPY --from=builder /install /usr/local
+# Official wheels statically link bundled LMDB, so no apt packages or compiler.
+COPY requirements.txt .
+RUN pip install --no-cache-dir --only-binary=:all: -r requirements.txt
+
 COPY app/ app/
 COPY static/ static/
+
+RUN groupadd --system app \
+    && useradd --system --gid app --home /app --shell /usr/sbin/nologin app
 
 ENV HOST=0.0.0.0 \
     PORT=8080 \

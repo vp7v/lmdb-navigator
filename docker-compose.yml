@@ -1,6 +1,9 @@
 services:
   lmdb-navigator:
-    build: .
+    build:
+      context: .
+      # Bridge NAT cannot reach ports 80/443 where conntrack is disabled.
+      network: host
     ports:
       - "${PORT:-8080}:8080"
     environment:
